@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>介面預覽</title>
+<style>:root{--bg:#f5f3ee;--card:#fff;--ink:#22252e;--sub:#8a8f9c;--line:#e4e1d8;--me:#4f46e5;--me-soft:#e9e8ff;--opp:#f0616d;--gold:#f5a623;--shadow:0 1px 2px rgba(30,30,50,.05),0 8px 24px rgba(30,30,50,.07)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Microsoft JhengHei","PingFang TC",sans-serif;min-height:100vh;display:flex;justify-content:center}
+#app{width:100%;max-width:440px;padding:20px 16px 32px}
+h1{text-align:center;margin:8px 0 22px;font-size:22px;font-weight:700;letter-spacing:.04em}
+h1 small{display:block;font-size:13px;font-weight:400;color:var(--sub);letter-spacing:.12em;margin-top:4px}
+.card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+input[type=text],select{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:#faf9f6;color:var(--ink);font:inherit;font-size:16px;margin-bottom:10px;outline:0;transition:border .15s}
+input[type=text]:focus,select:focus{border-color:var(--me);background:#fff}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:13px 16px;background:var(--me);color:#fff;font-size:16px;font-weight:600;transition:transform .08s,opacity .15s}
+button:active{transform:scale(.97)}
+button.sec{background:#ecebe5;color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.hidden{display:none!important}
+.code{font-size:48px;letter-spacing:.3em;padding-left:.3em;text-align:center;font-weight:800;color:var(--me);margin:8px 0;font-variant-numeric:tabular-nums}
+.muted{color:var(--sub);font-size:14px;text-align:center}
+.divider{display:flex;align-items:center;gap:10px;color:var(--sub);font-size:13px;margin:4px 0 14px}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:var(--line)}
+/* 進度條 */
+.bars{display:grid;gap:10px;margin-bottom:14px}
+.bar{background:var(--card);border-radius:14px;padding:10px 14px 12px;box-shadow:var(--shadow)}
+.bar .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px;color:var(--sub)}
+.bar .top span:first-child{color:var(--ink);font-weight:600;font-size:14px}
+.track{height:8px;background:#eeece6;border-radius:4px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--me);border-radius:4px;transition:width .35s cubic-bezier(.3,.7,.3,1)}
+.bar.opp .fill{background:var(--opp)}
+#timer{text-align:center;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0 12px;letter-spacing:.04em}
+/* 棋盤 */
+#board{display:grid;grid-template-columns:repeat(9,1fr);aspect-ratio:1;border:2.5px solid var(--ink);border-radius:10px;background:var(--line);gap:1px;overflow:hidden;box-shadow:var(--shadow);user-select:none}
+.cell{background:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,6vw,28px);cursor:pointer;transition:background .1s}
+.cell.given{color:var(--ink);font-weight:700;background:#faf9f6}
+.cell.mine{color:var(--me);font-weight:600}
+.cell.same{background:#f1f0ff}
+.cell.sel{background:var(--me-soft);box-shadow:inset 0 0 0 2px var(--me)}
+.cell.bad{background:#ffd9dc!important;color:#d33!important}
+.cell.r3{border-bottom:2px solid var(--ink)}
+.cell.c3{border-right:2px solid var(--ink)}
+/* 數字鍵 */
+#pad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+#pad button{padding:14px 0;font-size:21px;font-weight:600;background:#fff;color:var(--me);box-shadow:var(--shadow);border-radius:12px}
+#pad button:last-child{color:var(--sub)}
+#pad button.done{opacity:.22}
+#lock{text-align:center;color:var(--opp);height:20px;font-size:14px;margin-top:10px;font-weight:600}
+#result{text-align:center;font-size:24px;font-weight:800;margin:14px 0}
+#overlay{position:fixed;inset:0;background:rgba(245,243,238,.92);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;font-size:120px;font-weight:800;color:var(--me);z-index:9}
+
+body{display:block}.wrap{display:flex;gap:32px;flex-wrap:wrap;justify-content:center;padding:24px}
+.phone{width:400px;border:1px solid var(--line);border-radius:28px;padding:6px;background:var(--bg);box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.cap{text-align:center;color:var(--sub);margin:0 0 6px;font-size:13px}
+#board{pointer-events:none}</style></head><body><div class="wrap">
+<div><p class="cap">① 大廳</p><div class="phone"><div id="app"><h1>梅梅的數獨<small>SUDOKU DUEL</small></h1>
+<div class="card"><input type="text" placeholder="你的名字" value="小明"><select><option>中等</option></select><button style="width:100%">建立房間</button><div class="divider">或</div><input type="text" placeholder="輸入 4 碼房號"><button class="sec" style="width:100%">加入房間</button></div></div></div></div>
+<div><p class="cap">② 等待室</p><div class="phone"><div id="app"><h1>梅梅的數獨<small>SUDOKU DUEL</small></h1>
+<div class="card"><div class="muted">把房號傳給朋友</div><div class="code">K7M2</div><div class="muted">等待對手加入…</div></div></div></div></div>
+<div><p class="cap">③ 對戰中</p><div class="phone"><div id="app">
+<div class="bars"><div class="bar"><div class="top"><span>小明（你）</span><span>38/51　錯 1</span></div><div class="track"><div class="fill" style="width:74%"></div></div></div>
+<div class="bar opp"><div class="top"><span>小華</span><span>29/51　錯 3</span></div><div class="track"><div class="fill" style="width:57%"></div></div></div></div>
+<div id="timer">03:42</div><div id="board"><div class="cell given same">5</div><div class="cell given">3</div><div class="cell c3 mine">4</div><div class="cell mine">6</div><div class="cell given">7</div><div class="cell c3"></div><div class="cell mine">9</div><div class="cell"></div><div class="cell"></div><div class="cell given">6</div><div class="cell mine">7</div><div class="cell c3"></div><div class="cell given">1</div><div class="cell given">9</div><div class="cell c3 given same">5</div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell r3"></div><div class="cell r3 given">9</div><div class="cell r3 c3 given">8</div><div class="cell r3"></div><div class="cell r3"></div><div class="cell r3 c3"></div><div class="cell r3"></div><div class="cell r3 given">6</div><div class="cell r3"></div><div class="cell given">8</div><div class="cell"></div><div class="cell c3"></div><div class="cell mine">7</div><div class="cell given">6</div><div class="cell c3"></div><div class="cell"></div><div class="cell"></div><div class="cell given">3</div><div class="cell given">4</div><div class="cell"></div><div class="cell c3"></div><div class="cell given">8</div><div class="cell sel"></div><div class="cell c3 given">3</div><div class="cell"></div><div class="cell"></div><div class="cell given">1</div><div class="cell r3 given">7</div><div class="cell r3"></div><div class="cell r3 c3"></div><div class="cell r3"></div><div class="cell r3 given">2</div><div class="cell r3 c3 mine">4</div><div class="cell r3"></div><div class="cell r3"></div><div class="cell r3 given">6</div><div class="cell"></div><div class="cell given">6</div><div class="cell c3"></div><div class="cell mine same">5</div><div class="cell"></div><div class="cell c3"></div><div class="cell given">2</div><div class="cell given">8</div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell c3"></div><div class="cell given">4</div><div class="cell given">1</div><div class="cell c3 given">9</div><div class="cell"></div><div class="cell mine">3</div><div class="cell given same">5</div><div class="cell"></div><div class="cell"></div><div class="cell c3"></div><div class="cell"></div><div class="cell given">8</div><div class="cell c3"></div><div class="cell"></div><div class="cell given">7</div><div class="cell given">9</div></div><div id="lock">填錯了，鎖定 2 秒</div><div id="pad"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>⌫</button></div></div></div></div>
+</div></body></html>
